@@ -9,37 +9,58 @@ public class NESProject : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
-        PublicDependencyModuleNames.AddRange(new string[] {
-            "Core",
-            "CoreUObject",
-            "Engine",
-            "InputCore",
-            "EnhancedInput" });
-        PublicDependencyModuleNames.AddRange(new string[] {
-            "ControlFlows",
-            "GameplayTags",
-            "GameplayAbilities",
-            "ModularGameplay",
-            "ModularGameplayActors",
-            "CommonLoadingScreen",
-            "GameplayTasks",
-            "GameFeatures" });
+        PublicDependencyModuleNames.AddRange(
+            new string[] {
+                "Core",
+                "CoreOnline",
+                "CoreUObject",
+                "ApplicationCore",
+                "Engine",
+                "PhysicsCore",
+                "GameplayTags",
+                "GameplayTasks",
+                "GameplayAbilities",
+                "AIModule",
+                "ModularGameplay",
+                "ModularGameplayActors",
+                "DataRegistry",
+                "ReplicationGraph",
+                "GameFeatures",
+                "SignificanceManager",
+                "Hotfix",
+                "CommonLoadingScreen",
+                "Niagara",
+                "ControlFlows",
+                "PropertyPath"
+            }
+        );
 
-        PrivateDependencyModuleNames.AddRange(new string[] { });
-        PrivateDependencyModuleNames.AddRange(new string[] {
-            "Slate",
-            "SlateCore",
-            "RenderCore",
-            "CommonInput",
-            "CommonUI",
-            "AudioMixer",
-            "AudioModulation",
-            "EngineSettings",
-            "UMG",
-        });
-        PrivateDependencyModuleNames.AddRange(new string[] {
-            "CommonGame",
-        });
+        PrivateDependencyModuleNames.AddRange(
+            new string[] {
+                "InputCore",
+                "Slate",
+                "SlateCore",
+                "RenderCore",
+                "DeveloperSettings",
+                "EnhancedInput",
+                "NetCore",
+                "RHI",
+                "Projects",
+                "Gauntlet",
+                "UMG",
+                "CommonUI",
+                "CommonInput",
+                "CommonGame",
+                "CommonUser",
+                "AudioMixer",
+                "NetworkReplayStreaming",
+                "ClientPilot",
+                "AudioModulation",
+                "EngineSettings",
+                "DTLSHandlerComponent",
+                "Json",
+            }
+        );
         // Uncomment if you are using Slate UI
         // PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
 

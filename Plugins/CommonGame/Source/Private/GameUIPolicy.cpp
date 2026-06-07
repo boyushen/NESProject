@@ -30,12 +30,19 @@ UGameUIPolicy* UGameUIPolicy::GetGameUIPolicy(const UObject* WorldContextObject)
 
 UGameUIManagerSubsystem* UGameUIPolicy::GetOwningUIManager() const
 {
-	return CastChecked<UGameUIManagerSubsystem>(GetOuter());
+	//return CastChecked<UGameUIManagerSubsystem>(GetOuter());
+	return Cast<UGameUIManagerSubsystem>(GetOuter());
 }
 
 UWorld* UGameUIPolicy::GetWorld() const
 {
-	return GetOwningUIManager()->GetGameInstance()->GetWorld();
+	//return GetOwningUIManager()->GetGameInstance()->GetWorld();
+	// UIManagerが取得できたときだけWorldを返し、取得できなければSuper(UObject)のGetWorldに逃がす
+	if (UGameUIManagerSubsystem* UIManager = GetOwningUIManager())
+	{
+		return UIManager->GetWorld();
+	}
+	return Super::GetWorld();
 }
 
 UPrimaryGameLayout* UGameUIPolicy::GetRootLayout(const UCommonLocalPlayer* LocalPlayer) const
