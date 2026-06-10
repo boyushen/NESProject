@@ -8,6 +8,7 @@
 class FSubsystemCollectionBase;
 
 UNESUIManagerSubsystem::UNESUIManagerSubsystem()
+	: Super()
 {
 }
 

@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/WorldSettings.h"
-#include "NESExperienceActionSet.h"
+#include "NESExperienceDefinition.h"
 #include "NESWorldSettings.generated.h"
 
 /**
@@ -23,6 +23,6 @@ public:
 protected:
 	// The default experience to use when a server opens this map if it is not overridden by the user-facing experience
 	UPROPERTY(EditDefaultsOnly, Category=GameMode)
-	TSoftClassPtr<UNESExperienceActionSet> DefaultGameplayExperience;
+	TSoftClassPtr<UNESExperienceDefinition> DefaultGameplayExperience;
 
 };

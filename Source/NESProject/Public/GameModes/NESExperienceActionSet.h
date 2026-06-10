@@ -7,7 +7,6 @@
 #include "NESExperienceActionSet.generated.h"
 
 class UGameFeatureAction;
-
 /**
  * 
  */
@@ -18,7 +17,6 @@ class NESPROJECT_API UNESExperienceActionSet : public UPrimaryDataAsset
 	
 public:
 	UNESExperienceActionSet();
-
 
 	//~UObject interface
 #if WITH_EDITOR
@@ -31,18 +29,13 @@ public:
 	virtual void UpdateAssetBundleData() override;
 #endif
 	//~End of UPrimaryDataAsset interface
-	
+
 public:
-	// List of Game Feature Plugins this experience wants to have active
-	UPROPERTY(EditDefaultsOnly, Category = Gameplay)
-	TArray<FString> GameFeaturesToEnable;
-	
-	/** The default pawn class to spawn for players */
-	//@TODO: Make soft?
-	//UPROPERTY(EditDefaultsOnly, Category=Gameplay)
-	//TObjectPtr<const ULyraPawnData> DefaultPawnData;
-	
 	// List of actions to perform as this experience is loaded/activated/deactivated/unloaded
-	UPROPERTY(EditDefaultsOnly, Instanced, Category="Actions")
+	UPROPERTY(EditAnywhere, Instanced, Category="Actions to Perform")
 	TArray<TObjectPtr<UGameFeatureAction>> Actions;
+
+	// List of Game Feature Plugins this experience wants to have active
+	UPROPERTY(EditAnywhere, Category="Feature Dependencies")
+	TArray<FString> GameFeaturesToEnable;
 };
